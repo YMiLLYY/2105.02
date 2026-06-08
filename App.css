@@ -1,0 +1,221 @@
+:root {
+  --bg-primary: #121214;
+  --bg-surface: #202024;
+  --bg-button: #29292e;
+  --bg-button-hover: #323238;
+  --color-primary: #00b37e;
+  --color-text: #e1e1e6;
+  --color-text-secondary: #8d8d99;
+  --color-danger: #f75a68;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--color-text);
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.app-header h1 {
+  margin: 0 0 10px 0;
+  color: var(--color-primary);
+}
+
+.app-header p {
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.main-content {
+  display: flex;
+  gap: 30px;
+  max-width: 800px;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Calculadora */
+.calculator-box {
+  background-color: var(--bg-surface);
+  border-radius: 8px;
+  padding: 20px;
+  width: 320px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.calculator-screen {
+  background-color: #121214;
+  border-radius: 6px;
+  height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 10px 15px;
+  margin-bottom: 20px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.screen-text {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.operation-indicator {
+  position: absolute;
+  top: 5px;
+  right: 15px;
+  font-size: 0.85rem;
+  color: var(--color-primary);
+}
+
+.error-msg {
+  color: var(--color-danger);
+  font-size: 0.9rem;
+}
+
+.calculator-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.btn {
+  background-color: var(--bg-button);
+  border: none;
+  border-radius: 6px;
+  color: var(--color-text);
+  font-size: 1.25rem;
+  padding: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background-color: var(--bg-button-hover);
+}
+
+.btn-op {
+  background-color: #4d4d57;
+  color: #fff;
+}
+
+.btn-op:hover {
+  background-color: #626270;
+}
+
+.btn-clear {
+  grid-column: span 1;
+  background-color: #3a1d22;
+  color: var(--color-danger);
+}
+
+.btn-clear:hover {
+  background-color: #4e252a;
+}
+
+.plus-btn {
+  grid-row: span 2;
+  height: 100%;
+}
+
+.btn-equals {
+  grid-row: span 2;
+  height: 100%;
+  background-color: var(--color-primary);
+  color: #121214;
+  font-weight: bold;
+}
+
+.btn-equals:hover {
+  background-color: #009e6e;
+}
+
+.btn-zero {
+  grid-column: span 2;
+}
+
+/* Histórico */
+.history-box {
+  background-color: var(--bg-surface);
+  border-radius: 8px;
+  padding: 20px;
+  width: 320px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 395px;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--bg-button);
+  padding-bottom: 10px;
+}
+
+.history-header h3 {
+  margin: 0;
+}
+
+.btn-clear-history {
+  background: none;
+  border: none;
+  color: var(--color-danger);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.btn-clear-history:hover {
+  text-decoration: underline;
+}
+
+.history-list {
+  overflow-y: auto;
+  flex-grow: 1;
+  padding-right: 5px;
+}
+
+.history-item {
+  background-color: var(--bg-primary);
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+
+.history-calc {
+  color: var(--color-text-secondary);
+}
+
+.history-result {
+  color: var(--color-primary);
+  font-weight: bold;
+}
+
+.empty-history {
+  color: var(--color-text-secondary);
+  text-align: center;
+  margin-top: 40px;
+}
